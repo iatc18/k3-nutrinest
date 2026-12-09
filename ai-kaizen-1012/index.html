@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI Kaizen 10/12 · K3 NutriNest · Trung tâm IATC</title>
+<style>
+:root{--navy:#0B1F3A;--cam:#FF6B1A;--green:#00D68F;--cyan:#00C2FF;--bg:#F4F6FA;--ink:#1B2433;--muted:#5B6578}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:#fff;padding:22px 18px 18px}
+header .brand{font-weight:800;letter-spacing:.5px}
+header .brand b{color:var(--cam)}
+header h1{margin:6px 0 2px;font-size:1.45rem}
+header p{margin:0;color:#C9D3E6;font-size:.95rem}
+.bar{height:6px;background:linear-gradient(90deg,var(--navy) 0 25%,var(--cyan) 25% 50%,var(--green) 50% 75%,var(--cam) 75% 100%)}
+main{max-width:860px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:14px;padding:18px 18px 14px;margin:16px 0;box-shadow:0 2px 10px rgba(11,31,58,.07)}
+.card h2{margin:0 0 6px;font-size:1.15rem;color:var(--navy)}
+.tag{display:inline-block;background:var(--cam);color:#fff;border-radius:20px;padding:1px 10px;font-size:.8rem;font-weight:700;margin-bottom:6px}
+.tag.c{background:var(--cyan)}.tag.g{background:var(--green);color:var(--navy)}
+.prompt{position:relative;background:#0F1B2E;color:#E8EEF8;border-radius:10px;padding:14px;white-space:pre-wrap;font-family:Consolas,"Courier New",monospace;font-size:.88rem;margin:10px 0}
+.copy{display:block;width:100%;border:0;border-radius:10px;padding:12px;font-size:1rem;font-weight:800;cursor:pointer;background:var(--cam);color:#fff;transition:.2s}
+.copy.done{background:var(--green);color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0}
+th,td{border:1px solid #D7DDE8;padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff}
+tr:nth-child(even) td{background:#F7F9FC}
+.note{background:#FFF4EC;border-left:4px solid var(--cam);padding:10px 12px;border-radius:8px;font-size:.93rem}
+.ex{background:#EEFBF6;border-left:4px solid var(--green);padding:10px 12px;border-radius:8px;font-style:italic;font-size:.93rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 10px 30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>IATC</b> · Trung tâm AI Công nghiệp · Học viện AI Lab Mastery</div>
+  <h1>AI Kaizen 10/12 · Lớp K3 NutriNest</h1>
+  <p>Tài liệu hỗ trợ Phần B (Câu 6, 8, 9): prompt "Phỏng vấn ngược" và cách ước lượng thời gian</p>
+</header>
+<div class="bar"></div>
+<main>
+
+<div class="card">
+  <span class="tag">Câu 6</span>
+  <h2>Prompt "Phỏng vấn ngược": để AI hỏi bạn, rồi viết mô tả SOP</h2>
+  <p>Thay vì tự viết, bạn để AI <b>hỏi bạn từng câu một</b> (4 câu). Bạn chỉ cần trả lời thật về công việc của mình. Cuối cùng AI viết giúp bạn đoạn mô tả SOP để dán vào Câu 6.</p>
+  <div class="prompt" id="p1">Bạn là chuyên gia chuẩn hóa quy trình (SOP) trong nhà máy và văn phòng, nói chuyện thân thiện, ngắn gọn.
+
+Mình là học viên lớp Coaching AI K3. Mình đang làm dự án mini: ứng dụng AI vào 1 SOP (quy trình làm việc) của chính mình. Mình cần một đoạn mô tả SOP thật chính xác.
+
+Hãy PHỎNG VẤN NGƯỢC mình theo đúng cách sau:
+- Hỏi mình LẦN LƯỢT 4 câu dưới đây, MỖI LẦN CHỈ HỎI 1 CÂU, rồi DỪNG chờ mình trả lời mới hỏi câu tiếp.
+- Nếu câu trả lời của mình còn mơ hồ, hỏi thêm tối đa 1 câu ngắn cho rõ.
+  Câu 1: Bạn làm ở bộ phận nào, vị trí gì, và SOP này là công việc gì, làm bao lâu một lần?
+  Câu 2: Kể lần lượt các bước bạn đang làm (3 đến 6 bước), mỗi bước dùng dữ liệu hoặc phần mềm gì?
+  Câu 3: Bước nào mất thời gian nhất hoặc hay sai nhất, vì sao?
+  Câu 4: Bạn dự định cho AI làm bước nào, và ai sẽ kiểm tra/duyệt kết quả của AI trước khi dùng?
+
+Sau khi đủ 4 câu trả lời, hãy viết ĐOẠN MÔ TẢ SOP (120 đến 180 từ) gồm:
+(1) Tên dự án mini; (2) SOP là quy trình gì, của bộ phận nào, tần suất; (3) Các bước chính, đánh dấu [AI] ở bước có AI hỗ trợ và [DUYỆT] ở bước con người kiểm tra; (4) Đầu vào và đầu ra của quy trình.
+Quy tắc: chỉ dùng thông tin mình đã trả lời, không bịa số liệu; chỗ nào mình chưa nói rõ thì ghi "(cần bổ sung)". Không đưa thông tin mật như giá vốn, mật khẩu, dữ liệu khách hàng.</div>
+  <button class="copy" data-target="p1">📋 COPY PROMPT</button>
+  <p class="note">Mẹo: dán prompt vào Claude, ChatGPT hoặc Gemini. Trả lời thật, có số cụ thể của bộ phận bạn. Đọc lại đoạn mô tả AI viết, sửa chỗ chưa đúng, rồi mới dán vào Form.</p>
+  <p><b>Ví dụ mô tả tốt</b> (đã ẩn tên):</p>
+  <div class="ex">Dự án "Đối chiếu chênh lệch tồn kho giữa SAP B1 và WMS bằng AI" – SOP đối chiếu tồn kho hằng ngày của Kế toán kho. Đầu vào: báo cáo tồn từ SAP B1 và WMS (đã ẩn giá vốn). Các bước: (1) xuất 2 báo cáo; (2) [AI] ghép theo mã hàng, lọc dòng lệch số lượng, gợi ý nguyên nhân; (3) [DUYỆT] Kế toán kho kiểm tra từng dòng lệch với chứng từ gốc; (4) gửi danh sách điều chỉnh cho Thủ kho. Đầu ra: bảng mã hàng chênh lệch kèm nguyên nhân, mỗi ngày trước 10:00.</div>
+</div>
+
+<div class="card">
+  <span class="tag c">Câu 8</span>
+  <h2>Ước lượng thời gian KHI CHƯA CÓ AI (cách làm khoa học, 4 bước)</h2>
+  <ol>
+    <li><b>Chia nhỏ:</b> viết ra từng bước của SOP (đúng các bước trong ảnh SOP của bạn).</li>
+    <li><b>Bấm giờ thật:</b> lần tới làm việc này, bấm đồng hồ cho từng bước. Làm 2–3 lần rồi lấy trung bình. Chưa kịp bấm giờ thì ước lượng theo trí nhớ và ghi "(ước lượng)".</li>
+    <li><b>Tính cả thời gian ẩn:</b> chờ dữ liệu, tìm file, sửa lỗi, hỏi lại đồng nghiệp.</li>
+    <li><b>Nhân tần suất:</b> phút mỗi lần × số lần mỗi tháng = phút mỗi tháng, đổi ra giờ.</li>
+  </ol>
+  <table>
+    <tr><th>Bước</th><th>Phút/lần</th><th>Ghi chú</th></tr>
+    <tr><td>1. Xuất 2 báo cáo SAP B1, WMS</td><td>15</td><td>bấm giờ 3 lần: 14, 15, 16</td></tr>
+    <tr><td>2. Dò từng mã bằng VLOOKUP, lọc dòng lệch</td><td>55</td><td>gồm sửa lỗi công thức</td></tr>
+    <tr><td>3. Kiểm tra chứng từ gốc</td><td>20</td><td></td></tr>
+    <tr><th>Tổng mỗi lần</th><th>90</th><th>× 22 ngày/tháng = 1.980 phút ≈ 33 giờ/tháng</th></tr>
+  </table>
+</div>
+
+<div class="card">
+  <span class="tag g">Câu 9</span>
+  <h2>Ước lượng thời gian KHI CÓ AI và thời gian tiết kiệm</h2>
+  <ol>
+    <li>Dùng <b>đúng các bước</b> ở Câu 8, ghi thời gian mới cho từng bước.</li>
+    <li><b>Phải cộng thêm</b> thời gian chuẩn bị dữ liệu cho AI, viết hoặc chạy prompt/Skill, và <b>thời gian bạn duyệt kết quả AI</b>. Nhiều người quên phần này nên tính tiết kiệm quá cao.</li>
+    <li>Nếu đã chạy thử, ghi số thật; nếu chưa, ghi "(dự kiến)".</li>
+    <li><b>Tiết kiệm</b> = (phút trước − phút sau) × số lần mỗi tháng. Ghi thêm % tiết kiệm.</li>
+  </ol>
+  <table>
+    <tr><th>Bước</th><th>Trước</th><th>Sau (có AI)</th></tr>
+    <tr><td>1. Xuất 2 báo cáo (ẩn giá vốn)</td><td>15</td><td>15</td></tr>
+    <tr><td>2. [AI] Đối chiếu, lọc dòng lệch</td><td>55</td><td>5</td></tr>
+    <tr><td>3. [DUYỆT] Kiểm tra kết quả AI và chứng từ gốc</td><td>20</td><td>15</td></tr>
+    <tr><th>Tổng mỗi lần</th><th>90</th><th>35</th></tr>
+  </table>
+  <p class="note">Tiết kiệm: (90 − 35) × 22 = 1.210 phút ≈ <b>20 giờ/tháng (61%)</b>. Ngoài thời gian, ghi thêm lợi ích khác: ít sai sót hơn, báo cáo sớm hơn.</p>
+</div>
+
+<div class="card">
+  <span class="tag">Câu 10</span>
+  <h2>Câu tự luận: viết bằng trải nghiệm thật của bạn</h2>
+  <p>Câu 10 không có prompt mẫu. Hãy kể lại lần bạn chạy thử SOP có AI: AI sai hay chưa đúng ở đâu, bạn phát hiện bằng cách nào, bạn đã sửa prompt/Skill ra sao. Bài viết càng cụ thể, càng gắn với dữ liệu thật của bộ phận bạn thì điểm càng cao.</p>
+</div>
+
+</main>
+<footer>Trung tâm AI Công nghiệp IATC · Học viện AI Lab Mastery · iatcvn.com · Tiến bộ mỗi ngày – #KeepRising</footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.dataset.target).innerText;
+    function ok(){b.classList.add('done');b.textContent='✅ ĐÃ COPY';setTimeout(function(){b.classList.remove('done');b.textContent='📋 COPY PROMPT';},3000);}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb);}else{fb();}
+    function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(a);}
+  });
+});
+</script>
+</body>
+</html>
