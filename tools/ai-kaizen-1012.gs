@@ -34,7 +34,7 @@ var CAU_A = [
    'D. Nhờ Gemini tìm thật nhiều nguồn trên mạng, nguồn nào nhiều lượt xem nhất thì làm theo']],
  ['Câu 5. KPI doanh thu quý (loại cộng dồn) mới đạt 60% mục tiêu, trong khi thời gian của quý đã qua 72,8%. Đọc KPI này thế nào cho đúng?',
   ['A. Đèn xanh, vì 60% đã vượt quá một nửa mục tiêu của cả quý rồi',
-   'B. So với tiến độ thời gian 72,8% thì đang chậm, cần hành động theo mức vàng hoặc đỏ',
+   'B. Đang chậm vì 60% thấp hơn 72,8% thời gian đã qua; xếp vàng hay đỏ theo ngưỡng đã quy định',
    'C. So thẳng với mục tiêu 100% thì đang đỏ, phải dừng mọi việc khác để xử lý ngay',
    'D. Chưa đọc được, vì KPI cộng dồn chỉ đánh giá trạng thái vào ngày cuối của quý']]
 ];
