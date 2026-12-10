@@ -119,8 +119,15 @@ function khiNopBai(e) {
   var mail = (o['Gmail nhận phản hồi từ Tổ Trợ lý AI'] || '').trim();
   var chon = o['Bạn muốn làm gì tiếp theo?'] || '';
   if (!mail) return;
+  // Học viên gõ Gmail 2 lần: không khớp thì KHÔNG gửi, báo Thầy xử lý (tránh lộ thông tin)
+  var mail2 = (o['Confirm địa chỉ email để nhận kết quả làm bài của bạn'] || '').trim();
+  if (mail.toLowerCase() !== mail2.toLowerCase()) {
+    ghiNhatKy_([new Date(), ten, mail + ' / ' + mail2, 'EMAIL KHÔNG KHỚP', 'Không gửi thư cho học viên - chờ Thầy xử lý']);
+    GmailApp.sendEmail('alexnguyenthanglong@gmail.com', '[IATC · K3] Cảnh báo: học viên gõ 2 lần Gmail không khớp', 'Học viên: ' + ten + '\nMã NV: ' + (o['Mã nhân viên (ví dụ: NB-235)'] || '') + '\nGmail lần 1: ' + mail + '\nGmail lần 2: ' + mail2 + '\nHệ thống KHÔNG gửi thư cho học viên này. Xin Thầy xác minh qua Mã NV rồi báo em gửi lại.', { name: CFG.TEN_GUI });
+    return;
+  }
+  var gio = Utilities.formatDate(e.response.getTimestamp(), 'Asia/Ho_Chi_Minh', 'HH:mm dd/MM/yyyy');
   if (chon.indexOf('Nộp bài') === 0) {
-    var gio = Utilities.formatDate(e.response.getTimestamp(), 'Asia/Ho_Chi_Minh', 'HH:mm dd/MM/yyyy');
     var html = khung_('XÁC NHẬN: BẠN ĐÃ LÀM BÀI AI KAIZEN',
       '<p>Chào ' + ten + ',</p><p>Tổ Trợ lý AI của Trung tâm IATC xác nhận Anh Chị <b>đã làm bài AI Kaizen ngày 10/12</b> (Phần A). Bài được ghi nhận, không chấm điểm.</p>' +
       bang_([['Họ và tên', ten], ['Mã NV', o['Mã nhân viên (ví dụ: NB-235)'] || ''], ['Thời gian nộp', gio], ['Phần đã làm', 'Phần A (5 câu trắc nghiệm)'], ['Trạng thái', '✅ Đã ghi nhận']]) +
@@ -129,7 +136,13 @@ function khiNopBai(e) {
     GmailApp.sendEmail(mail, '[IATC · K3 NutriNest] Xác nhận đã làm bài AI Kaizen 10/12', 'Ban da lam bai AI Kaizen 10/12.', { htmlBody: html, cc: CFG.CC, name: CFG.TEN_GUI });
     ghiNhatKy_([new Date(), ten, mail, 'Xác nhận Phần A', 'Đã gửi']);
   } else {
-    ghiNhatKy_([new Date(), ten, mail, 'Phần B: chờ chấm', 'Chưa gửi (phiếu điểm do Tổ Trợ lý gửi sau khi Thầy duyệt)']);
+    var htmlB = khung_('ĐÃ NHẬN BÀI AI KAIZEN (PHẦN A + PHẦN B)',
+      '<p>Chào ' + ten + ',</p><p>Tổ Trợ lý AI của Trung tâm IATC <b>đã nhận bài AI Kaizen ngày 10/12</b> của Anh Chị, gồm Phần A và Phần B.</p>' +
+      bang_([['Họ và tên', ten], ['Mã NV', o['Mã nhân viên (ví dụ: NB-235)'] || ''], ['Thời gian nộp', gio], ['Phần đã làm', 'Phần A + Phần B (dự án mini SOP có AI)'], ['Trạng thái', '⏳ Đang chấm']]) +
+      '<p><b>Phiếu điểm</b> kèm đánh giá và hướng dẫn hoàn thiện sẽ gửi về Gmail này sau khi Tổ chấm xong. Nếu chưa đạt từ 90/100, Anh Chị được hướng dẫn làm lại đến khi đạt.</p>' +
+      '<p>Cảm ơn Anh Chị đã đầu tư cho dự án mini của mình. Hẹn gặp ở bài tốt nghiệp! 🌱</p>');
+    GmailApp.sendEmail(mail, '[IATC · K3 NutriNest] Đã nhận bài AI Kaizen 10/12 (Phần A + B)', 'Da nhan bai AI Kaizen 10/12 (Phan A + B).', { htmlBody: htmlB, cc: CFG.CC, name: CFG.TEN_GUI });
+    ghiNhatKy_([new Date(), ten, mail, 'Đã nhận Phần B (chờ chấm)', 'Đã gửi thư nhận bài']);
   }
 }
 
@@ -171,4 +184,19 @@ function chamPhanA() {
   var ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID'));
   var sh = ss.getSheetByName('Diem_A') || ss.insertSheet('Diem_A');
   sh.clear(); sh.getRange(1, 1, out.length, out[0].length).setValues(out);
+}
+
+// Thêm ô "Confirm địa chỉ email" ngay sau ô Gmail (chạy 1 lần)
+function themXacNhanEmail() {
+  var form = FormApp.openById(PropertiesService.getScriptProperties().getProperty('FORM_ID'));
+  var items = form.getItems();
+  var viTri = -1;
+  for (var i = 0; i < items.length; i++) { if (items[i].getTitle() === 'Gmail nhận phản hồi từ Tổ Trợ lý AI') viTri = i; }
+  if (viTri < 0) throw new Error('Không thấy ô Gmail');
+  var tieuDe = 'Confirm địa chỉ email để nhận kết quả làm bài của bạn';
+  for (var j = 0; j < items.length; j++) { if (items[j].getTitle() === tieuDe) { Logger.log('Đã có ô confirm, bỏ qua'); return; } }
+  var it = form.addTextItem().setTitle(tieuDe).setHelpText('Gõ lại đúng địa chỉ Gmail ở ô trên. Nếu hai ô khác nhau, hệ thống sẽ không gửi kết quả để tránh gửi nhầm người.').setRequired(true);
+  it.setValidation(FormApp.createTextValidation().requireTextIsEmail().build());
+  form.moveItem(it.getIndex(), viTri + 1);
+  Logger.log('Đã thêm ô confirm sau ô Gmail, vị trí ' + (viTri + 1));
 }
