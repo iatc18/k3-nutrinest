@@ -133,7 +133,7 @@ function khiNopBai(e) {
       bang_([['Họ và tên', ten], ['Mã NV', o['Mã nhân viên (ví dụ: NB-235)'] || ''], ['Thời gian nộp', gio], ['Phần đã làm', 'Phần A (5 câu trắc nghiệm)'], ['Trạng thái', '✅ Đã ghi nhận']]) +
       '<p>Muốn được chấm điểm và hướng dẫn hoàn thiện dự án mini SOP có AI? Anh Chị có thể làm lại Form và chọn <b>"Làm tiếp Phần B"</b> trước ' + CFG.HAN_NOP_TEXT + '.</p>' +
       '<p>Chúc Anh Chị một ngày làm việc nhẹ nhàng, có thêm thời gian nhờ AI! 🌱</p>');
-    GmailApp.sendEmail(mail, '[IATC · K3 NutriNest] Xác nhận đã làm bài AI Kaizen 10/12', 'Ban da lam bai AI Kaizen 10/12.', { htmlBody: html, cc: CFG.CC, name: CFG.TEN_GUI });
+    GmailApp.sendEmail(mail, '[IATC · K3 NutriNest] Xác nhận đã làm bài AI Kaizen 10/12', 'Ban da lam bai AI Kaizen 10/12.', { htmlBody: html, name: CFG.TEN_GUI });
     ghiNhatKy_([new Date(), ten, mail, 'Xác nhận Phần A', 'Đã gửi']);
   } else {
     var htmlB = khung_('ĐÃ NHẬN BÀI AI KAIZEN (PHẦN A + PHẦN B)',
@@ -141,7 +141,7 @@ function khiNopBai(e) {
       bang_([['Họ và tên', ten], ['Mã NV', o['Mã nhân viên (ví dụ: NB-235)'] || ''], ['Thời gian nộp', gio], ['Phần đã làm', 'Phần A + Phần B (dự án mini SOP có AI)'], ['Trạng thái', '⏳ Đang chấm']]) +
       '<p><b>Phiếu điểm</b> kèm đánh giá và hướng dẫn hoàn thiện sẽ gửi về Gmail này sau khi Tổ chấm xong. Nếu chưa đạt từ 90/100, Anh Chị được hướng dẫn làm lại đến khi đạt.</p>' +
       '<p>Cảm ơn Anh Chị đã đầu tư cho dự án mini của mình. Hẹn gặp ở bài tốt nghiệp! 🌱</p>');
-    GmailApp.sendEmail(mail, '[IATC · K3 NutriNest] Đã nhận bài AI Kaizen 10/12 (Phần A + B)', 'Da nhan bai AI Kaizen 10/12 (Phan A + B).', { htmlBody: htmlB, cc: CFG.CC, name: CFG.TEN_GUI });
+    GmailApp.sendEmail(mail, '[IATC · K3 NutriNest] Đã nhận bài AI Kaizen 10/12 (Phần A + B)', 'Da nhan bai AI Kaizen 10/12 (Phan A + B).', { htmlBody: htmlB, name: CFG.TEN_GUI });
     ghiNhatKy_([new Date(), ten, mail, 'Đã nhận Phần B (chờ chấm)', 'Đã gửi thư nhận bài']);
   }
 }
@@ -199,4 +199,42 @@ function themXacNhanEmail() {
   it.setValidation(FormApp.createTextValidation().requireTextIsEmail().build());
   form.moveItem(it.getIndex(), viTri + 1);
   Logger.log('Đã thêm ô confirm sau ô Gmail, vị trí ' + (viTri + 1));
+}
+
+// Tong hop toi: thay cho CC tung thu nhan bai (giam so nguoi nhan/ngay). Chay moi toi 21:00.
+function guiTongHopToi() {
+  var ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID'));
+  var sh = ss.getSheetByName('Nhat_ky_email');
+  var data = sh.getDataRange().getValues();
+  var homNay = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy');
+  var rows = [], dem = {};
+  for (var i = 1; i < data.length; i++) {
+    var t = data[i][0];
+    var ngay = (t instanceof Date) ? Utilities.formatDate(t, 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy') : String(t).slice(0, 10);
+    if (ngay !== homNay) continue;
+    rows.push(data[i]);
+    dem[data[i][3]] = (dem[data[i][3]] || 0) + 1;
+  }
+  var TD = 'border:1px solid #9aa7b8;padding:5px 8px;font-size:13px';
+  var TH = 'border:1px solid #9aa7b8;padding:5px 8px;background:#0B1F3A;color:#fff;font-size:13px;text-align:left';
+  var tomTat = '';
+  for (var k in dem) tomTat += '<tr><td style="' + TD + '">' + k + '</td><td style="' + TD + '">' + dem[k] + '</td></tr>';
+  var ct = '';
+  for (var j = 0; j < rows.length; j++) {
+    var tg = (rows[j][0] instanceof Date) ? Utilities.formatDate(rows[j][0], 'Asia/Ho_Chi_Minh', 'HH:mm') : String(rows[j][0]).slice(11, 16);
+    ct += '<tr><td style="' + TD + '">' + tg + '</td><td style="' + TD + '">' + rows[j][1] + '</td><td style="' + TD + '">' + rows[j][3] + '</td><td style="' + TD + '">' + rows[j][4] + '</td></tr>';
+  }
+  var html = khung_('TỔNG HỢP THƯ TỰ ĐỘNG NGÀY ' + homNay,
+    '<p>Tổng số lượt ghi nhật ký trong ngày: <b>' + rows.length + '</b>. Thư nhận bài gửi học viên không CC từng thư; bản tổng hợp này thay cho CC.</p>' +
+    '<table style="border-collapse:collapse;width:100%"><tr><th style="' + TH + '">Loại</th><th style="' + TH + '">Số lượt</th></tr>' + tomTat + '</table><p></p>' +
+    '<table style="border-collapse:collapse;width:100%"><tr><th style="' + TH + '">Giờ</th><th style="' + TH + '">Họ tên</th><th style="' + TH + '">Loại</th><th style="' + TH + '">Trạng thái</th></tr>' + ct + '</table>');
+  GmailApp.sendEmail('iatchcm@gmail.com', '[IATC · K3] Tổng hợp thư tự động ngày ' + homNay, 'Tong hop thu tu dong ngay ' + homNay + ': ' + rows.length + ' luot.', { htmlBody: html, cc: 'alexnguyenthanglong@gmail.com', name: CFG.TEN_GUI });
+}
+
+// Chay 1 lan de dat lich 21:00 moi ngay (khong tao trung)
+function taoLichTongHop() {
+  var ts = ScriptApp.getProjectTriggers();
+  for (var i = 0; i < ts.length; i++) { if (ts[i].getHandlerFunction() === 'guiTongHopToi') { Logger.log('Da co lich, bo qua'); return; } }
+  ScriptApp.newTrigger('guiTongHopToi').timeBased().everyDays(1).atHour(21).inTimezone('Asia/Ho_Chi_Minh').create();
+  Logger.log('Da dat lich tong hop 21:00 moi ngay');
 }
